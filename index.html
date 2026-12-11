@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="DejnMax – bezplatný katalog filmů a seriálů.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>DejnMax – filmy a seriály zdarma</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#171717;--muted:#aaa;--red:#e50914;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:24px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:#fff}.logo span{color:var(--red)}
+nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.spacer{flex:1}.free{border:1px solid #347a48;color:#9be3ad;padding:5px 10px;border-radius:20px;font-size:12px}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}
+.hero{min-height:290px;border-radius:18px;padding:34px;display:flex;align-items:end;background:linear-gradient(90deg,#19090b 0%,#1d1011 48%,#101010 100%);border:1px solid #402024;position:relative;overflow:hidden}
+.hero:after{content:"DM";position:absolute;right:5%;top:-50px;font-size:300px;font-weight:1000;color:#ffffff08;letter-spacing:-30px}
+.hero-content{position:relative;z-index:1;max-width:600px}.eyebrow{color:#ff737a;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:10px 0 14px;letter-spacing:-2px}
+p{color:#ccc}.hero p{max-width:550px}.button{display:inline-block;background:var(--red);color:white;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:750;margin-top:8px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.section-head h2{margin:0;font-size:23px}
+.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:145px}
+.tile .tag{font-size:11px;color:#ff858b;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.tile h3{margin:8px 0 4px;font-size:19px}.tile p{font-size:13px;margin:0;color:#aaa}
+.search{width:100%;max-width:340px;background:#171717;border:1px solid #444;color:white;border-radius:8px;padding:11px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.empty{padding:24px;border:1px dashed #444;border-radius:12px;color:#aaa}
+footer{border-top:1px solid var(--line);padding:24px 22px;color:#888;text-align:center;font-size:12px}
+@media(max-width:700px){nav{gap:14px;padding:13px 16px}nav a{display:none}.grid{grid-template-columns:1fr}.hero{padding:25px;min-height:270px}main{padding:20px 16px 50px}.section-head{align-items:start;flex-direction:column}.search{max-width:none}}
+.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.card-actions button,.toolbar button{background:#e50914;color:white;border:0;border-radius:7px;padding:8px 11px}.card-actions .secondary{background:#292929;border:1px solid #444}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar input,.toolbar select{background:#171717;color:white;border:1px solid #444;border-radius:7px;padding:9px}</style>
+</head>
+<body>
+<header><nav><div class="logo">Dejn<span>Max</span></div><a href="#katalog">Katalog</a><a href="#o-sluzbe">O službě</a><span class="spacer"></span><span class="free">VŽDY ZDARMA · BEZ REKLAM</span></nav></header>
+<main>
+<section class="hero">
+ <div class="hero-content"><div class="eyebrow">Filmy a seriály na jednom místě</div>
+ <h1>Zábava bez reklam.<br>Bez předplatného.</h1>
+ <p>DejnMax připravujeme jako bezplatnou službu v češtině. Bez Premium tarifu, bez reklam a bez měsíčních poplatků.</p>
+ <a class="button" href="#katalog">Prohlédnout katalog</a></div>
+</section>
+<section id="profiles">
+ <div class="section-head"><div><div class="eyebrow">Můj účet v tomto zařízení</div><h2>Profily</h2></div></div>
+ <div class="toolbar"><select id="profile" aria-label="Aktivní profil"></select><input id="newProfile" maxlength="20" placeholder="Jméno nového profilu"><button id="addProfile">Přidat profil</button></div>
+</section>
+<section id="continue"><div class="section-head"><h2>Pokračovat ve sledování</h2></div><div id="continueList" class="grid"></div></section>
+<section id="favorites"><div class="section-head"><h2>Oblíbené</h2></div><div id="favoriteList" class="grid"></div></section>
+<section id="katalog">
+ <div class="section-head"><div><div class="eyebrow">Objevuj</div><h2>Katalog DejnMax</h2><div class="note">Ukázková verze – přehrávání zatím není aktivní.</div></div>
+ <input id="search" class="search" type="search" placeholder="Hledat v katalogu…" aria-label="Hledat v katalogu">
+ </div>
+ <div class="grid" id="items">
+  <article class="tile" data-id="marvel"><div class="tag">Komiksové světy</div><h3>Marvel</h3><p>Filmy a seriály s českým dabingem – po získání licencí.</p><div class="card-actions"><button onclick="fav('marvel')">♡ Oblíbené</button><button class="secondary" onclick="progress('marvel')">Uložit postup</button></div></article>
+  <article class="tile" data-id="dc"><div class="tag">Komiksové světy</div><h3>DC</h3><p>Filmy a seriály s českým dabingem – po získání licencí.</p><div class="card-actions"><button onclick="fav('dc')">♡ Oblíbené</button><button class="secondary" onclick="progress('dc')">Uložit postup</button></div></article>
+  <article class="tile" data-id="dalsi"><div class="tag">Co bude dál</div><h3>Další filmy a seriály</h3><p>Katalog budeme rozšiřovat podle dostupných práv a možností.</p><div class="card-actions"><button onclick="fav('dalsi')">♡ Oblíbené</button><button class="secondary" onclick="progress('dalsi')">Uložit postup</button></div></article>
+ </div>
+ <p id="noresults" class="empty" hidden>Nic jsme nenašli. Zkus jiné hledání.</p>
+</section>
+<section id="o-sluzbe">
+ <div class="section-head"><div><div class="eyebrow">Jednoduše a férově</div><h2>DejnMax je zdarma</h2></div></div>
+ <div class="grid">
+  <article class="tile"><div class="tag">0 Kč</div><h3>Žádné předplatné</h3><p>Není tu placený tarif ani skryté poplatky.</p></article>
+  <article class="tile"><div class="tag">0 reklam</div><h3>Čisté sledování</h3><p>V této verzi nejsou reklamní plochy ani reklamní přehrávání.</p></article>
+  <article class="tile"><div class="tag">Na cestě</div><h3>Mobil i televize</h3><p>Web je připravený jako základ pro další vývoj a instalaci na podporovaných zařízeních.</p></article>
+ </div>
+ <p class="note">Důležité: tato stránka je zatím ukázkový prototyp. Neobsahuje skutečné filmy, seriály ani online účty. Profily, oblíbené a postup sledování se ukládají pouze v tomto prohlížeči. Nabízení titulů Marvel a DC bude možné až po získání příslušných distribučních práv a práv k českému dabingu.</p>
+</section>
+</main>
+<footer>© DejnMax · Bezplatný projekt · Žádné Premium, žádné reklamy</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('#items .tile')], empty=document.getElementById('noresults');
+const KEY='dejnmax-local-v2'; let db=JSON.parse(localStorage.getItem(KEY)||'null')||{profiles:['Můj profil'],active:'Můj profil',data:{}};
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function data(){return db.data[db.active]||(db.data[db.active]={favorites:[],progress:{}})}
+function refresh(){
+ const sel=document.getElementById('profile');sel.innerHTML=db.profiles.map(x=>`<option ${x===db.active?'selected':''}>${x}</option>`).join('');
+ document.getElementById('favoriteList').innerHTML=data().favorites.map(id=>`<p>${id==='marvel'?'Marvel':id==='dc'?'DC':'Další filmy a seriály'}</p>`).join('')||'<p class="note">Zatím žádné oblíbené položky.</p>';
+ document.getElementById('continueList').innerHTML=Object.keys(data().progress).map(id=>`<p>${id==='marvel'?'Marvel':id==='dc'?'DC':'Další filmy a seriály'} – ${data().progress[id]} %</p>`).join('')||'<p class="note">Zatím nic rozehraného.</p>';
+}
+window.fav=id=>{let a=data().favorites; a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();refresh()};
+window.progress=id=>{data().progress[id]=Math.min(100,(data().progress[id]||0)+25);save();refresh()};
+document.getElementById('profile').addEventListener('change',e=>{db.active=e.target.value;save();refresh()});
+document.getElementById('addProfile').addEventListener('click',()=>{let n=document.getElementById('newProfile').value.trim();if(!n)return alert('Zadej jméno profilu.');if(db.profiles.includes(n))return alert('Profil už existuje.');db.profiles.push(n);db.active=n;document.getElementById('newProfile').value='';save();refresh()});
+search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('cs');let shown=0;cards.forEach(card=>{const match=card.innerText.toLocaleLowerCase('cs').includes(q);card.hidden=!match;if(match)shown++});empty.hidden=shown!==0});
+refresh();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
